@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BodegaMVC.Models.Movimiento>
+
+@{
+    ViewData["Title"] = "Movimientos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Movimientos</h1>
+
+<p>
+    <a asp-action="Create">Registrar nuevo movimiento</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Fecha</th>
+            <th>Cantidad</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Producto?.Nombre</td>
+                <td>@item.Fecha.ToShortDateString()</td>
+                <td>@item.Cantidad</td>
+                <td>
+                    @if (item.Tipo == "Entrada")
+                    {
+                        <span style="color:green; font-weight:bold;">@item.Tipo</span>
+                    }
+                    else if (item.Tipo == "Salida")
+                    {
+                        <span style="color:red; font-weight:bold;">@item.Tipo</span>
+                    }
+                    else
+                    {
+                        @item.Tipo
+                    }
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

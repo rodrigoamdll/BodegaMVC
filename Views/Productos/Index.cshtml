@@ -1,0 +1,83 @@
+﻿@model IEnumerable<BodegaMVC.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Productos</h1>
+
+<p>
+    <a asp-action="Create">Crear nuevo</a>
+</p>
+
+<form method="get" asp-action="Index" class="row g-2 align-items-center">
+    <div class="col-auto">
+        <label for="searchString" class="col-form-label">Nombre:</label>
+    </div>
+    <div class="col-auto">
+        <input type="text" name="searchString" id="searchString" class="form-control"
+               value="@(ViewData["SearchString"] ?? "")" />
+    </div>
+
+    <div class="col-auto">
+        <label for="categoriaId" class="col-form-label">Categoría:</label>
+    </div>
+    <div class="col-auto" style="min-width: 200px;">
+        <select name="categoriaId" id="categoriaId" class="form-select">
+            <option value="0">-- Todas las categorías --</option>
+            @foreach (var cat in (SelectList)ViewData["Categorias"])
+            {
+                var isSelected = cat.Value == (ViewData["CategoriaId"]?.ToString() ?? "0");
+                if (isSelected)
+                {
+                    <option value="@cat.Value" selected="selected">@cat.Text</option>
+                }
+                else
+                {
+                    <option value="@cat.Value">@cat.Text</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+</form>
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().Id)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Descripcion)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Categoria)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Proveedor)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Precio)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Existencia)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(m => item.Id)</td>
+                <td>@Html.DisplayFor(m => item.Nombre)</td>
+                <td>@Html.DisplayFor(m => item.Descripcion)</td>
+                <td>@Html.DisplayFor(m => item.Categoria.Nombre)</td>
+                <td>@Html.DisplayFor(m => item.Proveedor.NombreEmpresa)</td>
+                <td>@Html.DisplayFor(m => item.Precio)</td>
+                <td>@Html.DisplayFor(m => item.Existencia)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

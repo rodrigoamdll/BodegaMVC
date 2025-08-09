@@ -1,0 +1,21 @@
+﻿@model IEnumerable<BodegaMVC.Models.Categoria>
+
+<h2>Categorías</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Id</td>
+                <td>@cat.Nombre</td>
+            </tr>
+        }
+    </tbody>
+</table>
